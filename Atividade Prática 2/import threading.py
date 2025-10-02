@@ -1,0 +1,34 @@
+import threading
+
+
+arquivo_saida = "arquivo.txt"
+total_linhas = 5
+
+def escrever_arquivos(i):
+    
+    for j in range(total_linhas):
+        
+        linha = f"[thread {i}] linha {j}\n"
+        for caractere in linha:
+            with(open(arquivo_saida, "a")) as f:
+                f.write(caractere)
+        
+
+#função principal
+if __name__ == "__main__":
+
+    #limpar o arquivo antes de iniciar
+    with open(arquivo_saida, "w") as f:
+        f.write("")
+        
+    n_threads = 8
+    threads = []
+    
+    for n in range(n_threads):
+        
+        t = threading.Thread(target= escrever_arquivos, args=(n,))
+        threads.append(t)
+        t.start()
+        
+    for  t in threads:
+        t.join()
